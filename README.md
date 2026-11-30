@@ -26,7 +26,13 @@ its made by claude code fully, but I still had to fix many things and debugg and
 - Rust
 - tauri 2
 - vite
--TypeScript 
+-TypeScript
+
+##few known bugs -
+1- <img width="467" height="542" alt="image" src="https://github.com/user-attachments/assets/fd2984ad-98fe-4b3d-aee3-8128e9210355" />
+the notch has some white border which looks kinda odd.
+2- it may not tile the a app which is running by admin rights
+
 
 ##  run locally
 1. clone the repo
