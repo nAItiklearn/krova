@@ -1,5 +1,6 @@
 # Krova
-<img width="1886" height="920" alt="image" src="https://github.com/user-attachments/assets/45f1ed45-4ce8-49ae-9db6-83cafa9d13c2" />
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/2db62afc-ac9c-4c10-9c18-6a0a787ed581" />
+
 
 An app to keep your windows dekstop organised,
 made by me(and claude code)
@@ -16,7 +17,9 @@ there are features like focus mode , switch to different tabs using keyboart sho
 
 ## why I made this 
 
-So I was doomscrollin x and saw someone created something like this to manage your mac workspaces  ofc available only for mac + paid . So I thought to bless windows users 
+So I was doomscrollin x and saw someone created something like this to manage your mac workspaces  ofc available only for mac + paid . So I thought to bless windows users .
+<img width="997" height="1020" alt="image" src="https://github.com/user-attachments/assets/6c73abec-6882-413b-9f3f-153baee7a91b" />
+
 
 ## AI usage
 its made by claude code fully, but I still had to fix many things and debugg and test each feature myself , there are still some known bugs like , sometime it doesnt tile some tabs , it may work kinda slow if you have a potato laptop.
