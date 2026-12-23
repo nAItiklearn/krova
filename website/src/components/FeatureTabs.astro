@@ -1,11 +1,9 @@
 ---
 /**
  * Features as tabs: a pill bar on top, one panel at a time (copy left, picture right).
- * Each panel says whether the feature is in v0.1 (stable) or in the 0.2 beta. Pictures are labelled
- * diagrams from Krova's zone shapes; the real screenshots of the beta are in BetaTour.astro.
+ * These panels show the stable zone editor and snapping workflow.
  */
 import ZoneScene from './ZoneScene.astro';
-import SwitcherLoop from './SwitcherLoop.astro';
 
 type Tab = {
   id: string;
@@ -20,10 +18,6 @@ const tabs: Tab[] = [
     body: 'Split, drag a divider, undo. Start from halves, thirds or a grid and shape it until it fits how you work.' },
   { id: 'snap', tab: 'Hold & drop', ask: 'Placing one by hand?', title: 'Hold Shift, drop it in', status: 'now',
     body: 'Hold Shift while you drag and the zones appear. Let go over one and the window fills it. Edge snapping is there too.' },
-  { id: 'auto', tab: 'Auto-arrange', ask: 'Rather not drag at all?', title: 'Windows arrange themselves', status: 'beta',
-    body: 'Open a window and it takes the next free zone. When every zone is full, it stacks. Works with any layout you draw.' },
-  { id: 'switch', tab: 'Switcher', ask: 'Different work, different layout?', title: 'Flip through layouts', status: 'beta',
-    body: 'Press Ctrl+Alt+Space for a stack of your layouts. Flip with the arrows or a drag, Enter applies, swipe sideways to delete.' },
   { id: 'monitors', tab: 'Every monitor', ask: 'Two screens, or three?', title: 'A layout per monitor', status: 'now',
     body: 'Each monitor keeps its own layouts. Unplug it, plug it back in, and its layouts are still there.' },
   { id: 'private', tab: 'Private', ask: 'Who sees your windows?', title: 'Nobody but you', status: 'now',
@@ -35,7 +29,7 @@ const tabs: Tab[] = [
   <div class="container">
     <header class="sec-head">
       <p class="eyebrow">Features</p>
-      <h2 id="ft-title">Built around how you work. <span class="soft">Drawn, dropped or automatic.</span></h2>
+      <h2 id="ft-title">Built around how you work. <span class="soft">Drawn and dropped.</span></h2>
     </header>
 
     <div class="bar-wrap">
@@ -76,10 +70,6 @@ const tabs: Tab[] = [
             {t.id === 'snap' && (
               <ZoneScene state="drag" layout="thirds" target={1} keyLabel="Shift" label="Diagram: a window dragged over the middle zone while Shift is held." />
             )}
-            {t.id === 'auto' && (
-              <ZoneScene state="snap" layout="priority" fill={[0, 1, 2]} target={1} label="Diagram: three windows that each took a zone of their own." />
-            )}
-            {t.id === 'switch' && <SwitcherLoop />}
             {t.id === 'monitors' && (
               <div class="duo">
                 <ZoneScene state="zones" layout="priority" label="Diagram: the first monitor with a three-zone layout." />

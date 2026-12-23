@@ -1,18 +1,15 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import RoadmapCard from '../components/RoadmapCard.astro';
-import SwitcherLoop from '../components/SwitcherLoop.astro';
 import Icon from '../components/Icon.astro';
 import { url } from '../lib/url';
-import { available, LAST_UPDATED, LAST_UPDATED_ISO, own, progress, statusLabel, waves } from '../data/roadmap';
+import { available, LAST_UPDATED, LAST_UPDATED_ISO, own, progress, statusLabel } from '../data/roadmap';
 
 const title = 'Roadmap: what Krova can do today and what is planned';
 const description =
-  'What is in Krova v0.1.0 (stable), what is in the v0.2.0-beta.1 pre-release (auto-arrange, stacks, the layout switcher, workspaces and more), and what is still planned.';
+  'What is in Krova v0.1.0 (stable), the limited v0.2.0-beta.1 behavior checked on Windows 11, and what is still planned.';
 
-const groups = [available, progress, ...waves, own];
-const switcher = progress.items.find((i) => i.name === 'Layout switcher')!;
-const otherProgress = progress.items.filter((i) => i !== switcher);
+const groups = [available, progress, own];
 ---
 
 <BaseLayout title={title} description={description}>
@@ -21,9 +18,9 @@ const otherProgress = progress.items.filter((i) => i !== switcher);
       <p class="eyebrow">Roadmap</p>
       <h1>What you can use, <span class="soft">and what is coming.</span></h1>
       <p class="lead">
-        Krova v0.1.0 is the stable release for Windows, and v0.2.0-beta.1 is a pre-release with most of the waves below.
-        This page lists what is in each, and what is still planned. <strong>Planned means planned:</strong> it is in neither
-        build. The order can change, and so can what ships.
+        Krova v0.1.0 is the stable release for Windows. The v0.2.0-beta.1 pre-release has only a limited desktop check;
+        this page lists that verified behavior and ideas that are still planned. <strong>Planned means planned:</strong>
+        it is in neither build. The order can change, and so can what ships.
       </p>
       <p class="meta">
         Last updated <time datetime={LAST_UPDATED_ISO}>{LAST_UPDATED}</time> &middot; <a href={url('/changelog/')}>Changelog</a>
@@ -32,8 +29,7 @@ const otherProgress = progress.items.filter((i) => i !== switcher);
 
     <div class="key" role="list" aria-label="What the labels mean">
       <p role="listitem"><span class="status status--available"><Icon name="check" />{statusLabel.available}</span> in v0.1.0, the stable release</p>
-      <p role="listitem"><span class="status status--beta"><span class="dot" aria-hidden="true" />{statusLabel.beta}</span> in the v0.2.0-beta.1 pre-release</p>
-      <p role="listitem"><span class="status status--progress"><span class="dot" aria-hidden="true" />{statusLabel.progress}</span> partly built, or being built</p>
+      <p role="listitem"><span class="status status--beta"><span class="dot" aria-hidden="true" />{statusLabel.beta}</span> checked in a limited v0.2.0-beta.1 desktop test</p>
       <p role="listitem"><span class="status">{statusLabel.planned}</span> not started, in neither build</p>
     </div>
 
@@ -59,39 +55,10 @@ const otherProgress = progress.items.filter((i) => i !== switcher);
         <p class="lead">{progress.lead}</p>
       </header>
 
-      <div class="feature">
-        <div class="demo">
-          <SwitcherLoop />
-        </div>
-        <div class="about">
-          <p class="status status--beta"><span class="dot" aria-hidden="true" />{statusLabel.beta}</p>
-          <h3>{switcher.name}</h3>
-          <p>{switcher.text}</p>
-          <p class="note-line">
-            The picture is a small copy of the design prototype, the same stack of cards and the same spring motion. It is
-            not the app; the home page has a screenshot of the real one.
-          </p>
-        </div>
-      </div>
-
-      <ul class="grid grid--two">
-        {otherProgress.map((item) => <RoadmapCard item={item} />)}
+      <ul class="grid">
+        {progress.items.map((item) => <RoadmapCard item={item} />)}
       </ul>
     </section>
-
-    {
-      waves.map((g) => (
-        <section id={g.id} class="group" aria-labelledby={`${g.id}-title`}>
-          <header class="head">
-            <h2 id={`${g.id}-title`}>{g.title}</h2>
-            <p class="lead">{g.lead}</p>
-          </header>
-          <ul class="grid">
-            {g.items.map((item) => <RoadmapCard item={item} />)}
-          </ul>
-        </section>
-      ))
-    }
 
     <section id={own.id} class="group" aria-labelledby={`${own.id}-title`}>
       <header class="head">

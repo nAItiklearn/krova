@@ -59,14 +59,10 @@ export const available: RoadmapGroup = {
 
 export const progress: RoadmapGroup = {
   id: 'in-beta',
-  title: 'In the 0.2 beta',
-  lead: 'In v0.2.0-beta.1, a pre-release for Windows, along with every item marked “In beta” below. They pass their automated tests; most have not been tried by hand on real hardware yet.',
+  title: 'Verified in the 0.2 beta',
+  lead: 'An automated Windows 11 desktop test moved a real Notepad window between zones with Ctrl+Alt shortcuts. The test later failed at a shortcut-cleanup assertion, so this is a limited result.',
   items: [
-    { name: 'Layout switcher', text: 'Your saved layouts as a stack of cards on the monitor under the cursor. Flip, apply, reorder, or delete with undo.', status: 'beta', glyph: 'switcher' },
-    { name: 'A calmer look', text: 'A new main window with a sidebar, and a new icon, in light and dark.', status: 'beta', glyph: 'look' },
-    { name: 'The notch', text: 'A small pill at the edge of the screen. Hover for the layout name, click for the quick panel, right-click for a menu.', status: 'beta', glyph: 'notch' },
-    { name: 'Hot corners', text: 'Rest the cursor in a screen corner to open the switcher, toggle calm desk or focus dim, or pause.', status: 'beta', glyph: 'corners' },
-    { name: 'Security hardening', text: 'Fixes from the second pass of the security review.', status: 'progress', glyph: 'shield' },
+    { name: 'Keyboard zone movement', text: 'On Windows 11, an automated desktop test moved a real Notepad window to numbered zones and between neighbouring zones with Ctrl+Alt shortcuts.', status: 'beta', glyph: 'keyboard' },
   ],
 };
 
@@ -88,7 +84,6 @@ export const waves: readonly RoadmapGroup[] = [
     title: 'Wave 2: keyboard and control',
     lead: 'Reach everything without the mouse, and open less of the editor.',
     items: [
-      { name: 'Rebind any shortcut', text: 'Record your own keys for each action, turn one off, or reset it. Clashes are flagged and free keys suggested.', status: 'beta', glyph: 'rebind' },
       { name: 'Shortcut per layout', text: 'A key combination applies layout 1 to 9 on the monitor under the cursor.', status: 'beta', glyph: 'layoutkeys' },
       { name: 'Cheat sheet', text: 'Every shortcut on one sheet, with your own keys.', status: 'beta', glyph: 'cheat' },
       { name: 'Pause', text: 'A shortcut and a tray item pause Krova. Windows stay where they are.', status: 'beta', glyph: 'pause' },
