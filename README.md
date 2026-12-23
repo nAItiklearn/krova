@@ -1,5 +1,5 @@
 # Krova
-<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/2db62afc-ac9c-4c10-9c18-6a0a787ed581" />
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/2db62afc-ac9c-4c10-9c18-6a0a787ed581" /> **app image**
 
 
 An app to keep your windows dekstop organised,
@@ -18,7 +18,8 @@ there are features like focus mode , switch to different tabs using keyboart sho
 ## why I made this 
 
 So I was doomscrollin x and saw someone created something like this to manage your mac workspaces  ofc available only for mac + paid . So I thought to bless windows users .
-<img width="997" height="1020" alt="image" src="https://github.com/user-attachments/assets/6c73abec-6882-413b-9f3f-153baee7a91b" />
+
+<img width="997" height="1020" alt="image" src="https://github.com/user-attachments/assets/6c73abec-6882-413b-9f3f-153baee7a91b" /> **app image**
 
 
 ## AI usage
