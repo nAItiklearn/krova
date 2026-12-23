@@ -1,26 +1,14 @@
 ---
-/**
- * "Change anything and the desk follows": a settings card next to a live desk. The highlight,
- * colour, space and layout controls act on the desk at once. Highlight styles and colours are
- * in the 0.2 beta (Appearance); space between zones and layouts are in 0.1.
- */
+/** A settings card next to a live desk, showing stable layout and zone-spacing controls. */
 import LiveDesk from './LiveDesk.astro';
-const colours = [
-  { name: 'Ember', v: '#ff5b1f' },
-  { name: 'Rose', v: '#f43f6b' },
-  { name: 'Amber', v: '#f5a524' },
-  { name: 'Moss', v: '#3f9e6b' },
-  { name: 'Violet', v: '#8b5cf6' },
-  { name: 'Graphite', v: '#5c5a55' },
-];
 ---
 
 <section class="section cz" id="customize" aria-labelledby="cz-title">
   <div class="container">
     <header class="sec-head">
       <p class="eyebrow">Customise</p>
-      <h2 id="cz-title">Your desk, your rules. <span class="soft">Borders, space, colour, layout.</span></h2>
-      <p class="lead">Change anything here and the desk follows, the same way it will on your PC.</p>
+      <h2 id="cz-title">Your desk, your rules. <span class="soft">Space and layout.</span></h2>
+      <p class="lead">Preview stable layout and zone-spacing controls on a sample desk.</p>
     </header>
 
     <div class="grid" data-cz>
@@ -29,42 +17,6 @@ const colours = [
       </div>
 
       <div class="card" role="group" aria-label="Demo settings">
-        <fieldset>
-          <legend>Highlight <span class="soon">0.2 beta</span></legend>
-          <div class="opts" role="radiogroup" aria-label="Highlight">
-            {
-              [
-                ['none', 'None'],
-                ['active', 'Active border'],
-                ['all', 'All borders'],
-                ['glow', 'Glow'],
-              ].map(([v, l]) => (
-                <button type="button" role="radio" aria-checked={v === 'active' ? 'true' : 'false'} data-hl={v}>
-                  {l}
-                </button>
-              ))
-            }
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend>Colour <span class="soon">0.2 beta</span></legend>
-          <div class="swatches" role="radiogroup" aria-label="Highlight colour">
-            {
-              colours.map((c, i) => (
-                <button
-                  type="button"
-                  role="radio"
-                  aria-checked={i === 0 ? 'true' : 'false'}
-                  aria-label={c.name}
-                  data-colour={c.v}
-                  style={`--c: ${c.v}`}
-                />
-              ))
-            }
-          </div>
-        </fieldset>
-
         <fieldset>
           <legend>Space · <output data-gap-out>8 px</output></legend>
           <input type="range" min="0" max="24" step="2" value="8" aria-label="Space between zones, in pixels" data-gap />
@@ -130,21 +82,10 @@ const colours = [
     font-weight: 600;
     font-variant-numeric: tabular-nums;
   }
-  .soon {
-    font-size: 0.72rem;
-    font-weight: 650;
-    padding: 0.1rem 0.45rem;
-    border-radius: 999px;
-    background: var(--accent-tint-strong);
-    color: var(--color-accent-text);
-  }
   .opts {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.45rem;
-  }
-  .opts.three {
     grid-template-columns: repeat(3, 1fr);
+    gap: 0.45rem;
   }
   .opts button {
     font: inherit;
@@ -166,29 +107,6 @@ const colours = [
     background: var(--accent-tint);
     color: var(--color-text);
     box-shadow: inset 0 0 0 1.5px var(--color-ember);
-  }
-  .swatches {
-    display: flex;
-    gap: 0.6rem;
-    flex-wrap: wrap;
-  }
-  .swatches button {
-    width: 2rem;
-    height: 2rem;
-    border-radius: 50%;
-    border: 0;
-    cursor: pointer;
-    background: var(--c);
-    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
-    transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.25, 1.3);
-  }
-  .swatches button:hover {
-    transform: scale(1.08);
-  }
-  .swatches button[aria-checked='true'] {
-    box-shadow:
-      0 0 0 2px var(--color-surface),
-      0 0 0 4px var(--c);
   }
   button:focus-visible,
   input:focus-visible {
@@ -224,25 +142,6 @@ const colours = [
         }),
       );
     }
-
-    const hl = [...wrap.querySelectorAll<HTMLElement>('[data-hl]')];
-    hl.forEach((b) =>
-      b.addEventListener('click', () => {
-        radio(hl, b);
-        desk.classList.remove('hl-none', 'hl-active', 'hl-all', 'hl-glow');
-        desk.classList.add('hl-' + b.dataset.hl);
-      }),
-    );
-    arrowKeys(hl);
-
-    const sw = [...wrap.querySelectorAll<HTMLElement>('[data-colour]')];
-    sw.forEach((b) =>
-      b.addEventListener('click', () => {
-        radio(sw, b);
-        desk.style.setProperty('--hl', b.dataset.colour!);
-      }),
-    );
-    arrowKeys(sw);
 
     const gap = wrap.querySelector<HTMLInputElement>('input[data-gap]')!;
     const out = wrap.querySelector<HTMLOutputElement>('[data-gap-out]')!;

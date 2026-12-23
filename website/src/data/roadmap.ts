@@ -60,9 +60,9 @@ export const available: RoadmapGroup = {
 export const progress: RoadmapGroup = {
   id: 'in-beta',
   title: 'Verified in the 0.2 beta',
-  lead: 'An automated Windows 11 desktop test moved a real Notepad window between zones with Ctrl+Alt shortcuts. The test later failed at a shortcut-cleanup assertion, so this is a limited result.',
+  lead: 'An automated Windows 11 desktop test moved a real Notepad window to zones 1 and 2 with Ctrl+Alt+1/2 and between neighbouring zones with Ctrl+Alt+Left/Right. The test later failed at a shortcut-cleanup assertion, so this is a limited result.',
   items: [
-    { name: 'Keyboard zone movement', text: 'On Windows 11, an automated desktop test moved a real Notepad window to numbered zones and between neighbouring zones with Ctrl+Alt shortcuts.', status: 'beta', glyph: 'keyboard' },
+    { name: 'Keyboard zone movement', text: 'On Windows 11, an automated desktop test moved a real Notepad window to zones 1 and 2 with Ctrl+Alt+1/2 and between neighbouring zones with Ctrl+Alt+Left/Right.', status: 'beta', glyph: 'keyboard' },
   ],
 };
 

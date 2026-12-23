@@ -33,11 +33,11 @@ export const faq: readonly FaqGroup[] = [
       },
       {
         q: 'Can I snap with a keyboard shortcut?',
-        a: 'Yes, on Windows. In the 0.2 beta, Ctrl+Alt with an arrow key moves the focused window to the next zone that way (and on to the next monitor), Ctrl+Alt+1 to 9 sends it to that zone, and adding Shift swaps it with its neighbour or applies a layout. Every shortcut can be changed. In v0.1.0 the keys are Ctrl+Alt+Shift with Left, Right, Up or 1 to 9. There are no keyboard shortcuts on macOS yet. See [[/guides/keyboard-shortcuts/|Keyboard shortcuts]].',
+        a: 'On Windows 11, an automated desktop test moved a real Notepad window to zones 1 and 2 with Ctrl+Alt+1/2 and between neighbouring zones with Ctrl+Alt+Left/Right. The test later failed at a shortcut-cleanup assertion; other beta shortcuts are not listed as verified. In v0.1.0 the keys are Ctrl+Alt+Shift with Left, Right, Up or 1 to 9. See [[/guides/keyboard-shortcuts/|Keyboard shortcuts]].',
       },
       {
         q: 'A shortcut does nothing. Why?',
-        a: 'Windows, or another app, may already own that key combination: some code editors use Ctrl+Alt+Left and Right, and some older Intel graphics drivers use Ctrl+Alt+arrows to rotate the screen. In the 0.2 beta, the Shortcuts page marks a refused shortcut and suggests free keys; in v0.1.0, Settings, Keyboard shortcuts lists them and lets you pick other modifier keys. Shortcuts also do nothing for the desktop, the taskbar, minimized windows, administrator windows and Krova’s own windows.',
+        a: 'Windows, or another app, may already own that key combination: some code editors use Ctrl+Alt+Left and Right, and some older Intel graphics drivers use Ctrl+Alt+arrows to rotate the screen. The beta desktop test checked only Ctrl+Alt+1/2 and Left/Right with Notepad; other beta shortcut behavior is not verified. In v0.1.0, Settings, Keyboard shortcuts lists combinations Windows could not register.',
       },
       {
         q: 'Do windows go back to their zones when I plug a monitor back in?',
@@ -65,7 +65,7 @@ export const faq: readonly FaqGroup[] = [
       },
       {
         q: 'Can I use a different key than Shift?',
-        a: 'Yes. The key you hold while dragging can be Shift, Ctrl, Alt, or the Windows key (Command on macOS): Settings, Activation modifier. In the 0.2 beta it is under Arrange, Snapping, and every keyboard shortcut can be recorded again under Shortcuts. In v0.1.0 the shortcuts have one setting, Settings, Keyboard shortcuts, Modifier keys.',
+        a: 'Yes. In v0.1.0, the key you hold while dragging can be Shift, Ctrl, Alt, or the Windows key: Settings, Activation modifier. Rebinding beta shortcuts has not been verified.',
       },
       {
         q: 'What happens when I close Krova’s window?',

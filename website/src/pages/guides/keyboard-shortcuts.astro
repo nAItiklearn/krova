@@ -5,108 +5,40 @@ import { url } from '../../lib/url';
 
 <GuideLayout
   slug="keyboard-shortcuts"
-  description="Krova's keyboard shortcuts on Windows. In the 0.2 beta they use Ctrl+Alt: arrows move the focused window between zones, numbers send it to a zone, Shift swaps or applies a layout. Every shortcut can be changed or switched off. Plus the layout editor's keys."
-  lead="On Windows, global shortcuts move the window you are working in from zone to zone. Every one can be changed or switched off. Inside the layout editor there are a few more keys. macOS has no global shortcuts yet."
+  description="The Ctrl+Alt shortcuts checked with a real Notepad window on Windows 11, plus v0.1.0 and layout-editor shortcuts."
+  lead="On Windows 11, an automated desktop test checked Ctrl+Alt+1/2 and Left/Right with a real Notepad window. Other v0.2 beta shortcuts have not been verified."
 >
   <div class="note">
     <p>
-      <strong>This page describes the 0.2 beta.</strong> In v0.1.0 the shortcuts use <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>
-      with Left, Right, Up or 1 to 9, and the modifier keys are chosen in Settings, Keyboard shortcuts. The global shortcuts
-      need Windows; on macOS you snap by dragging.
+      <strong>Test limitation.</strong> The desktop test later failed at a shortcut-cleanup assertion, so this is not a
+      passing full-beta test. The beta shortcuts below are the only ones confirmed in that run. In v0.1.0 the shortcuts use
+      <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd> with Left, Right, Up or 1 to 9.
     </p>
   </div>
 
-  <h2 id="global">The default shortcuts (Windows, 0.2 beta)</h2>
+  <h2 id="global">Beta shortcuts checked with Notepad (Windows 11)</h2>
   <p>
-    Every shortcut starts with <kbd>Ctrl</kbd>+<kbd>Alt</kbd>. Adding <kbd>Shift</kbd> swaps windows or applies a layout.
-    The window shortcuts act on the window that has the focus.
+    These are the only v0.2 beta global shortcuts confirmed in the desktop test. They acted on the focused Notepad window.
   </p>
   <div class="table-scroll" tabindex="0" role="region" aria-label="Global keyboard shortcuts">
     <table class="data-table">
       <thead><tr><th scope="col">Keys</th><th scope="col">What it does</th></tr></thead>
       <tbody>
         <tr>
-          <th scope="row"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+ arrow key</th>
-          <td>Move the focused window to the neighbouring zone in that direction. Past the edge of the layout it goes to the nearest zone on the next monitor that way.</td>
+          <th scope="row"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>1</kbd></th>
+          <td>Move the focused window to zone 1.</td>
         </tr>
         <tr>
-          <th scope="row"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+ arrow key</th>
-          <td>Swap it with the window in the neighbouring zone. A window Krova is not arranging just moves.</td>
+          <th scope="row"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>2</kbd></th>
+          <td>Move the focused window to zone 2.</td>
         </tr>
         <tr>
-          <th scope="row"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>1</kbd> to <kbd>9</kbd></th>
-          <td>Move it to that zone number on its monitor.</td>
-        </tr>
-        <tr>
-          <th scope="row"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>1</kbd> to <kbd>9</kbd></th>
-          <td>Apply layout 1 to 9 (the order in the monitor&rsquo;s list) on the monitor under the cursor.</td>
-        </tr>
-        <tr>
-          <th scope="row"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Enter</kbd></th>
-          <td>Let a window in a zone fill the whole monitor; press again to put it back in its zone.</td>
-        </tr>
-        <tr>
-          <th scope="row"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>]</kbd> / <kbd>[</kbd></th>
-          <td>Next or previous window in the focused window&rsquo;s stack.</td>
-        </tr>
-        <tr>
-          <th scope="row"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd></th>
-          <td>Open the layout switcher on the monitor under the cursor.</td>
-        </tr>
-        <tr>
-          <th scope="row"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd></th>
-          <td>Pause or resume auto-arrange. Windows stay where they are.</td>
-        </tr>
-        <tr>
-          <th scope="row"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd></th>
-          <td>Turn focus dim on or off.</td>
-        </tr>
-        <tr>
-          <th scope="row"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>/</kbd></th>
-          <td>Show the cheat sheet: every shortcut, with your own keys. It is also under Shortcuts, Cheat sheet.</td>
+          <th scope="row"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Left</kbd> / <kbd>Right</kbd></th>
+          <td>Move the focused window between neighbouring zones.</td>
         </tr>
       </tbody>
     </table>
   </div>
-
-  <h3>How zones are numbered</h3>
-  <p>
-    Zones are counted in reading order: top to bottom, and left to right within a row (rows are compared to the nearest 1%).
-    In a 2x2 grid, 1 is top left, 2 top right, 3 bottom left and 4 bottom right. In Halves and Thirds, 1 is the leftmost zone.
-    The number is the zone&rsquo;s place in that order, not an id you can see. With more than nine zones, <kbd>1</kbd> to
-    <kbd>9</kbd> reach the first nine and the arrow keys reach the others. A number past the last zone does nothing.
-  </p>
-
-  <h3>Which windows they move</h3>
-  <ul>
-    <li>The window with the focus. A maximized window is restored first, then moved into the zone.</li>
-    <li>
-      They do nothing for the desktop, the taskbar, minimized windows, windows of programs running as administrator, or
-      Krova&rsquo;s own windows.
-    </li>
-    <li>They follow the same settings as dragging: animated or instant moves, and the space between zones.</li>
-    <li>When Krova is switched off, the shortcuts are released and do nothing.</li>
-  </ul>
-
-  <h3 id="change">Change a shortcut</h3>
-  <p>
-    Open Krova and choose <strong>Shortcuts</strong> in the sidebar. Click a shortcut and press the new keys;
-    <kbd>Backspace</kbd> turns it off, and <strong>Reset all</strong> brings the defaults back. The four arrows of a row
-    (move, swap) and the nine numbers (zones, layouts) change together. Before it saves a new combination, Krova checks it
-    against its own shortcuts and asks Windows whether it is free. If it is taken, the row says so and offers up to three
-    free combinations with the same key.
-  </p>
-
-  <h3>Known clashes</h3>
-  <ul>
-    <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Left</kbd> and <kbd>Right</kbd> are back and forward in Visual Studio and JetBrains IDEs. While Krova runs, its shortcut wins.</li>
-    <li>Some older Intel graphics drivers use <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+ arrow keys to rotate the screen. Windows then refuses the shortcut and its row says so.</li>
-    <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd> is used by some launchers and quick-entry tools.</li>
-  </ul>
-  <p>
-    If you chose <kbd>Win</kbd>+<kbd>Alt</kbd> or <kbd>Win</kbd>+<kbd>Ctrl</kbd> in v0.1, the beta keeps those keys for the
-    shortcuts that existed then. If a shortcut does nothing, see <a href={url('/support/#shortcut')}>Troubleshooting</a>.
-  </p>
 
   <h2 id="editor">In the layout editor</h2>
   <p>

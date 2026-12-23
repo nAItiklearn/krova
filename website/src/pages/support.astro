@@ -64,17 +64,16 @@ const toc = [
 
       <h2 id="shortcut">A keyboard shortcut does nothing</h2>
       <p>
-        The shortcuts exist on Windows only; macOS has none yet. The defaults are <kbd>Ctrl</kbd>+<kbd>Alt</kbd> with the arrow
-        keys or 1 to 9 in the 0.2 beta, and <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd> with Left, Right, Up or 1 to 9 in
-        v0.1.0. On Windows, work down this list:
+        In v0.1.0, the Windows defaults are <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd> with Left, Right, Up or 1 to 9.
+        In the 0.2 beta, an automated test with Notepad checked only <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+1/2 and Left/Right;
+        the test later failed at a cleanup assertion, so other beta shortcut behavior is unverified. On Windows, work down this list:
       </p>
       <ol>
         <li>Is Krova switched on in the tray menu? When it is off, the shortcuts are released.</li>
         <li>
-          In the 0.2 beta, open <strong>Shortcuts</strong> in Krova&rsquo;s sidebar. A row that Windows refused says the keys are
-          in use and offers free ones; click the row to record other keys. In v0.1.0, open <strong>Settings</strong>, <strong>Keyboard
-          shortcuts</strong>: check that <em>Use keyboard shortcuts</em> is on and whether the card lists shortcuts that &ldquo;could not
-          be registered&rdquo;; then choose other <em>Modifier keys</em>, or close the app that holds the keys.
+          In v0.1.0, open <strong>Settings</strong>, <strong>Keyboard shortcuts</strong>: check that <em>Use keyboard
+          shortcuts</em> is on and whether the card lists shortcuts that &ldquo;could not be registered&rdquo;; then choose
+          other <em>Modifier keys</em>, or close the app that holds the keys. Beta shortcut rebinding has not been verified.
         </li>
         <li>
           Some combinations are often taken: Ctrl+Alt+Left and Right are back and forward in some code editors, some older Intel

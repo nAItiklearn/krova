@@ -105,8 +105,8 @@ const state = DOWNLOADS_ENABLED ? 'released' : RELEASE_PUBLISHED ? 'private' : '
               <p class="tag tag--beta">Beta &middot; pre-release</p>
             </header>
             <p>
-              Ctrl+Alt+1–9 moves the focused window to a numbered zone; Ctrl+Alt+Left/Right moves it between
-              neighbouring zones. Windows only.
+              On Windows 11, an automated desktop test moved a real Notepad window to zones 1 and 2 with Ctrl+Alt+1
+              and Ctrl+Alt+2, and between neighbouring zones with Ctrl+Alt+Left/Right.
             </p>
             <div class="get">
               {
@@ -146,8 +146,7 @@ const state = DOWNLOADS_ENABLED ? 'released' : RELEASE_PUBLISHED ? 'private' : '
           <li>Krova goes into <code>%LOCALAPPDATA%\Krova</code>, with a Start menu shortcut. A desktop shortcut and &ldquo;Run Krova&rdquo; are offered on the last page.</li>
           <li>If Microsoft&rsquo;s WebView2 runtime is not on your PC, the installer downloads it. That download is the installer&rsquo;s, not Krova&rsquo;s.</li>
           <li>Krova starts in the notification area. No window opens by itself, and closing its window later closes the embedded browser too.</li>
-          <li>Keyboard shortcuts are on by default: <kbd>Ctrl</kbd>+<kbd>Alt</kbd> with the arrow keys or 1 to 9 in the beta, <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd> with Left, Right, Up or 1 to 9 in v{APP_VERSION}. Krova says so if another program holds one of them.</li>
-          <li>In the beta, auto-arrange is on from the start: new windows go into the zones of the active layout. Switch it off under Arrange.</li>
+          <li>In the stable release, keyboard shortcuts use <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd> with Left, Right, Up or 1 to 9. The beta&rsquo;s tested shortcuts are listed above.</li>
         </ul>
 
         <h3>The SmartScreen warning</h3>

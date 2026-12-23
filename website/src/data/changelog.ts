@@ -29,12 +29,12 @@ export const releases: readonly Release[] = [
     version: '0.2.0-beta.1',
     status: 'prerelease',
     summary:
-      'A beta of 0.2, published as a pre-release on GitHub, for Windows only. The installer is unsigned. On Windows 11, an automated desktop test moved a real Notepad window between zones with Ctrl+Alt shortcuts. The test later failed at a shortcut-cleanup assertion; no other beta features are listed as verified. v0.1.0 stays the stable version.',
+      'A Windows pre-release. On Windows 11, an automated desktop test moved a real Notepad window to zones 1 and 2 with Ctrl+Alt+1/2 and between neighbouring zones with Ctrl+Alt+Left/Right. The test later failed at a shortcut-cleanup assertion; no other beta features are listed as verified. The installer is unsigned. v0.1.0 stays the stable version.',
     sections: [
       {
         title: 'Verified behavior',
         items: [
-          'An automated Windows 11 desktop test moved a real Notepad window to numbered zones with Ctrl+Alt+1–9 and between neighbouring zones with Ctrl+Alt+Left/Right.',
+          'An automated Windows 11 desktop test moved a real Notepad window to zones 1 and 2 with Ctrl+Alt+1/2 and between neighbouring zones with Ctrl+Alt+Left/Right.',
           'The desktop test later failed at a shortcut-cleanup assertion. This limited result does not establish that the full beta test suite passes.',
         ],
       },
